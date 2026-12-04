@@ -520,23 +520,21 @@ btrCore_BTGetDefaultAdapterPath (
     }
 
     if (lOutObjects != NULL) {
-        while (!lbAdapterFound) {
-            GVariantIter i;
-            g_variant_iter_init(&i,lOutObjects);
-            while(g_variant_iter_next(&i, "{&o@a{sa{sv}}}", &adapter_path, &ifaces_and_properties)) {
-                GVariantIter ii;
-                memcpy(object_path, adapter_path, (strlen(adapter_path) < BT_MAX_DEV_PATH_LEN) ? strlen(adapter_path) : BT_MAX_DEV_PATH_LEN - 1);
-                g_variant_iter_init(&ii, ifaces_and_properties);
-                while(g_variant_iter_next(&ii, "{&s@a{sv}}", &interface_name, &properties)) {
-                    if (strncmp(interface_name, BT_DBUS_BLUEZ_ADAPTER_PATH, sizeof(BT_DBUS_BLUEZ_ADAPTER_PATH)) == 0) {
-                        pstlhBtIfce->pcBTDAdapterPath = strndup(adapter_path, (strlen(adapter_path) < BT_MAX_DEV_PATH_LEN) ? strlen(adapter_path) : BT_MAX_DEV_PATH_LEN - 1);
-                        lbAdapterFound = TRUE;
-                        break;
-                    }
-                    g_variant_unref(properties);
+        GVariantIter i;
+        g_variant_iter_init(&i,lOutObjects);
+        while (!lbAdapterFound && g_variant_iter_next(&i, "{&o@a{sa{sv}}}", &adapter_path, &ifaces_and_properties)) {
+            GVariantIter ii;
+            memcpy(object_path, adapter_path, (strlen(adapter_path) < BT_MAX_DEV_PATH_LEN) ? strlen(adapter_path) : BT_MAX_DEV_PATH_LEN - 1);
+            g_variant_iter_init(&ii, ifaces_and_properties);
+            while(g_variant_iter_next(&ii, "{&s@a{sv}}", &interface_name, &properties)) {
+                if (strncmp(interface_name, BT_DBUS_BLUEZ_ADAPTER_PATH, sizeof(BT_DBUS_BLUEZ_ADAPTER_PATH)) == 0) {
+                    pstlhBtIfce->pcBTDAdapterPath = strndup(adapter_path, (strlen(adapter_path) < BT_MAX_DEV_PATH_LEN) ? strlen(adapter_path) : BT_MAX_DEV_PATH_LEN - 1);
+                    lbAdapterFound = TRUE;
+                    break;
                 }
-                g_variant_unref(ifaces_and_properties);
+                g_variant_unref(properties);
             }
+            g_variant_unref(ifaces_and_properties);
         }
         g_variant_unref(lOutObjects);
     }

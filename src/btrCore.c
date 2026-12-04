@@ -3525,7 +3525,7 @@ static uint32_t diff_ms(struct timespec *a)
     struct timespec b;
 
     clock_gettime(CLOCK_MONOTONIC, &b);
-    return (b.tv_sec * 1000 + b.tv_nsec/1000000) - (a->tv_sec*1000 + a->tv_nsec/1000000);
+    return (uint32_t)((int64_t)(b.tv_sec - a->tv_sec) * 1000 + (b.tv_nsec - a->tv_nsec) / 1000000);
 }
 
 /*  Interfaces  */
