@@ -1684,8 +1684,13 @@ BtrCore_BTGetProp (
         }
         else if (aunBtOpIfceProp.enBtAdapterProp == enBTAdPropAddress) {
             char str[BT_MAX_STR_LEN];
+            const char* lpcAdapAddr = pstlhBtIfce->DBusAdapProxy ? bluez_adapter1_get_address(pstlhBtIfce->DBusAdapProxy) : NULL;
+            if (!lpcAdapAddr) {
+                BTRCORELOG_ERROR ("Adapter address is not available\n");
+                return -1;
+            }
             memset(str,'\0',BT_MAX_STR_LEN);
-            strncpy(str,bluez_adapter1_get_address(pstlhBtIfce->DBusAdapProxy), BT_MAX_STR_LEN - 1);
+            strncpy(str,lpcAdapAddr, BT_MAX_STR_LEN - 1);
             memcpy(apvVal, str, strlen(str) < BT_MAX_STR_LEN ? strlen(str) : BT_MAX_STR_LEN - 1);
             if (i32StoreDefAdpAddr && !pstlhBtIfce->pcBTDAdapterAddr) {
                 pstlhBtIfce->pcBTDAdapterAddr = strndup(str, strlen(str) < BT_MAX_STR_LEN ? strlen(str) : BT_MAX_STR_LEN - 1);
