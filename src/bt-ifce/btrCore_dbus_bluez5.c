@@ -5174,7 +5174,7 @@ BtrCore_BTPerformAdapterOp (
                         DBusMessageIter innerArrayIter;
                         dbus_message_iter_recurse(&dictEntryIter, &innerArrayIter);
 
-                        while (dbus_message_iter_has_next(&innerArrayIter)) {
+                        while (DBUS_TYPE_INVALID != dbus_message_iter_get_arg_type(&innerArrayIter)) {
                             if (DBUS_TYPE_DICT_ENTRY == dbus_message_iter_get_arg_type(&innerArrayIter)) {
                                 DBusMessageIter innerDictEntryIter;
                                 dbus_message_iter_recurse(&innerArrayIter,&innerDictEntryIter ); //assign new iterator to first element of
@@ -5192,7 +5192,7 @@ BtrCore_BTPerformAdapterOp (
                                     DBusMessageIter innerArrayIter2;
                                     dbus_message_iter_recurse(&innerDictEntryIter, &innerArrayIter2);
 
-                                    while (dbus_message_iter_has_next(&innerArrayIter2)) {
+                                    while (DBUS_TYPE_INVALID != dbus_message_iter_get_arg_type(&innerArrayIter2)) {
                                         if (DBUS_TYPE_DICT_ENTRY == dbus_message_iter_get_arg_type(&innerArrayIter2)) {
                                             DBusMessageIter innerDictEntryIter2;
                                             dbus_message_iter_recurse(&innerArrayIter2,&innerDictEntryIter2); //assign new iterator to first element of
@@ -5321,7 +5321,7 @@ BtrCore_BTPerformAdapterOp (
                         DBusMessageIter innerArrayIter;
                         dbus_message_iter_recurse(&dictEntryIter, &innerArrayIter);
 
-                        while (dbus_message_iter_has_next(&innerArrayIter)) {
+                        while (DBUS_TYPE_INVALID != dbus_message_iter_get_arg_type(&innerArrayIter)) {
                             if (DBUS_TYPE_DICT_ENTRY == dbus_message_iter_get_arg_type(&innerArrayIter)) {
                                 DBusMessageIter innerDictEntryIter;
                                 dbus_message_iter_recurse(&innerArrayIter,&innerDictEntryIter ); //assign new iterator to first element of
@@ -5338,7 +5338,7 @@ BtrCore_BTPerformAdapterOp (
                                     DBusMessageIter innerArrayIter2;
                                     dbus_message_iter_recurse(&innerDictEntryIter, &innerArrayIter2);
 
-                                    while (dbus_message_iter_has_next(&innerArrayIter2)) {
+                                    while (DBUS_TYPE_INVALID != dbus_message_iter_get_arg_type(&innerArrayIter2)) {
                                         if (DBUS_TYPE_DICT_ENTRY == dbus_message_iter_get_arg_type(&innerArrayIter2)) {
                                             DBusMessageIter innerDictEntryIter2;
                                             dbus_message_iter_recurse(&innerArrayIter2,&innerDictEntryIter2); //assign new iterator to first element of
