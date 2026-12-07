@@ -2892,9 +2892,18 @@ btrCore_OutTask (
 
                                 bTriggerDevStatusChangeCb = TRUE;
 
+                                if ((pstlhBTRCore->stKnownDevStInfoArr[i32KnownDevIdx].eDeviceCurrState != enBTRCoreDevStConnected) &&
+                                    (pstlhBTRCore->stKnownDevStInfoArr[i32KnownDevIdx].eDeviceCurrState != enBTRCoreDevStPlaying)) {
+                                    pstlhBTRCore->stKnownDevStInfoArr[i32KnownDevIdx].eDevicePrevState = pstlhBTRCore->stKnownDevStInfoArr[i32KnownDevIdx].eDeviceCurrState;
+                                    pstlhBTRCore->stKnownDevStInfoArr[i32KnownDevIdx].eDeviceCurrState = enBTRCoreDevStPaired;
+                                }
+
                                 pstlhBTRCore->stDevStatusCbInfo.isPaired = 1;
                                 lpstBTRCoreBTDevice     = &pstlhBTRCore->stKnownDevicesArr[i32KnownDevIdx];
                                 lpstBTRCoreDevStateInfo = &pstlhBTRCore->stKnownDevStInfoArr[i32KnownDevIdx];
+                                pstlhBTRCore->stDevStatusCbInfo.ui32VendorId  = lpstBTRCoreBTDevice->ui32ModaliasVendorId;
+                                pstlhBTRCore->stDevStatusCbInfo.ui32ProductId = lpstBTRCoreBTDevice->ui32ModaliasProductId;
+                                pstlhBTRCore->stDevStatusCbInfo.ui32DeviceId  = lpstBTRCoreBTDevice->ui32ModaliasDeviceId;
                             } else
                             if ((i32KnownDevIdx != -1) && (leBTDevState != enBTRCoreDevStPaired)) {
                                 enBTRCoreDeviceType  lenBTRCoreMapDevType = btrCore_MapDevClassToDevType(pstlhBTRCore->stKnownDevicesArr[i32KnownDevIdx].enDeviceType);
@@ -4713,13 +4722,14 @@ BTRCore_PairDevice (
         }
     }
 
-    if (!pstScannedDev) {
-        for (i32LoopIdx = 0; i32LoopIdx < pstlhBTRCore->numOfPairedDevices; i32LoopIdx++) {
-            if (aBTRCoreDevId == pstlhBTRCore->stKnownDevicesArr[i32LoopIdx].tDeviceId) {
+    for (i32LoopIdx = 0; i32LoopIdx < pstlhBTRCore->numOfPairedDevices; i32LoopIdx++) {
+        if ((pstScannedDev ? pstScannedDev->tDeviceId : aBTRCoreDevId) ==
+            pstlhBTRCore->stKnownDevicesArr[i32LoopIdx].tDeviceId) {
+            if (!pstScannedDev) {
                 pstScannedDev = &pstlhBTRCore->stKnownDevicesArr[i32LoopIdx];
-                populatePaired = 0;
-                break;
             }
+            populatePaired = 0;
+            break;
         }
     }
 
