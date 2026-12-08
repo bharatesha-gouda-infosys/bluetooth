@@ -3436,6 +3436,41 @@ void test_BTRCore_PairDevice_should_NotRefreshPairedList_when_DeviceIsInScannedA
     free(hBTRCore);
 }
 
+static int pairedInfoCalls;
+
+static int mock_count_BTGetPairedDeviceInfo(void* apstBtIfceHdl, const char* apcDevPath, stBTRCoreBTDevice* apstFoundDevice)
+{
+    pairedInfoCalls++;
+    return 0;
+}
+
+void test_BTRCore_PairDevice_should_RefreshPairedList_when_DeviceIsNotKnown(void)
+{
+    stBTRCoreHdl* hBTRCore = (stBTRCoreHdl*)calloc(1, sizeof(stBTRCoreHdl));
+    TEST_ASSERT_NOT_NULL(hBTRCore);
+    hBTRCore->connHdl = hBTRCore;
+    hBTRCore->curAdapterPath = "/org/bluez/hci0";
+
+    tBTRCoreDevId aBTRCoreDevId = 0;
+    hBTRCore->numOfScannedDevices = 1;
+    hBTRCore->numOfPairedDevices = 0;
+    hBTRCore->stScannedDevicesArr[0].bFound = TRUE;
+    hBTRCore->stScannedDevicesArr[0].tDeviceId = aBTRCoreDevId;
+    strcpy(hBTRCore->stScannedDevicesArr[0].pcDeviceAddress, "address");
+
+    pairedInfoCalls = 0;
+    BtrCore_BTPerformAdapterOp_ExpectAndReturn(hBTRCore->connHdl, hBTRCore->curAdapterPath,
+                                               hBTRCore->agentPath, "address",
+                                               enBTAdpOpCreatePairedDev, 0);
+    BtrCore_BTGetPairedDeviceInfo_StubWithCallback(mock_count_BTGetPairedDeviceInfo);
+
+    TEST_ASSERT_EQUAL(enBTRCoreSuccess, BTRCore_PairDevice(hBTRCore, aBTRCoreDevId));
+    /* A device that was not paired before still refreshes the paired list */
+    TEST_ASSERT_EQUAL(1, pairedInfoCalls);
+
+    free(hBTRCore);
+}
+
 void test_BTRCore_UnPairDevice_should_ReturnNotInitialized_when_HandleIsNULL(void)
 {
     tBTRCoreHandle hBTRCore = NULL;
