@@ -3392,6 +3392,8 @@ void test_BTRCore_PairDevice_should_NotRefreshPairedList_when_DeviceIsOnlyInKnow
 {
     stBTRCoreHdl* hBTRCore = (stBTRCoreHdl*)calloc(1, sizeof(stBTRCoreHdl));
     TEST_ASSERT_NOT_NULL(hBTRCore);
+    hBTRCore->connHdl = hBTRCore;
+    hBTRCore->curAdapterPath = "/org/bluez/hci0";
 
     /* Above the scanned index range, so the known devices list is searched */
     tBTRCoreDevId aBTRCoreDevId = 200;
@@ -3414,6 +3416,8 @@ void test_BTRCore_PairDevice_should_NotRefreshPairedList_when_DeviceIsInScannedA
 {
     stBTRCoreHdl* hBTRCore = (stBTRCoreHdl*)calloc(1, sizeof(stBTRCoreHdl));
     TEST_ASSERT_NOT_NULL(hBTRCore);
+    hBTRCore->connHdl = hBTRCore;
+    hBTRCore->curAdapterPath = "/org/bluez/hci0";
 
     tBTRCoreDevId aBTRCoreDevId = 200;
     hBTRCore->numOfScannedDevices = 1;
