@@ -9157,7 +9157,7 @@ btrCore_BTDBusConnectionFilterCb (
                     } while (dbus_message_iter_next(&changedProperties));
                     char pcAddress[18];
                     btrCore_BTGetDevAddressFromDevPath(pCharIface, pcAddress);
-                    if (pstlhBtIfce->fpcBTLeGattPath) {
+                    if (value[0] != '\0' && pstlhBtIfce->fpcBTLeGattPath) {
                         pstlhBtIfce->fpcBTLeGattPath(enBTBattery, enBTLeGattOpUnknown, pCharIface, pcAddress, enBTDevStPropChanged, value, pstlhBtIfce->pcBLePathUserData);
                     }
                 }
