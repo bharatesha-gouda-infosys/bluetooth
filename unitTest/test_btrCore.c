@@ -3438,7 +3438,7 @@ void test_BTRCore_PairDevice_should_NotRefreshPairedList_when_DeviceIsInScannedA
 
 static int pairedInfoCalls;
 
-static int mock_count_BTGetPairedDeviceInfo(void* apstBtIfceHdl, const char* apcDevPath, stBTRCoreBTDevice* apstFoundDevice)
+static int mock_count_BTGetPairedDeviceInfo(void* apBtConn, const char* apBtAdapter, stBTPairedDeviceInfo* pPairedDeviceInfo, int cmock_num_calls)
 {
     pairedInfoCalls++;
     return 0;
