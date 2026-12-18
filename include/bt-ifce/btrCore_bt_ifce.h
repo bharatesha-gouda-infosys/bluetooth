@@ -255,10 +255,10 @@ typedef enum _enBTOpType {
     enBTMediaFolder,
     enBTGattService,
     enBTGattCharacteristic,
-    enBTBattery,
     enBTGattDescriptor,
     enBTAdvertisement,
-    enBTUnknown
+    enBTUnknown,
+    enBTBattery
 } enBTOpIfceType;
 
 /**
