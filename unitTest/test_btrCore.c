@@ -3335,7 +3335,7 @@ void test_BTRCore_PairDevice_should_ReturnNotInitialized_when_HandleIsNULL(void)
 
 void test_BTRCore_PairDevice_should_ReturnDeviceNotFound_when_DeviceIdNotFound(void)
 {
-    stBTRCoreHdl* hBTRCore = malloc(sizeof(stBTRCoreHdl)); 
+    stBTRCoreHdl* hBTRCore = calloc(1, sizeof(stBTRCoreHdl));
     tBTRCoreDevId deviceID = 10;  // Assuming this ID doesn't exist 
     enBTRCoreRet expected_result = enBTRCoreDeviceNotFound;
     enBTRCoreRet actual_result;
