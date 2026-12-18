@@ -9146,6 +9146,8 @@ btrCore_BTDBusConnectionFilterCb (
 
                             DBusMessageIter Bbyte;
                             dbus_message_iter_recurse(&propertyIt, &Bbyte);
+                            if (dbus_message_iter_get_arg_type(&Bbyte) != DBUS_TYPE_BYTE)
+                                continue;
                             dbus_message_iter_get_basic(&Bbyte, &Bval);
                             BTRCORELOG_DEBUG("Event - Battery Value = %d\n", Bval);
                             int idx = 0;
