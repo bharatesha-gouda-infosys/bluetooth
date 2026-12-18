@@ -5409,7 +5409,7 @@ BtrCore_BTPerformAdapterOp (
         }
 
         if (!adapterFound) {
-            BTRCORELOG_ERROR ("Adapter not found, cannot pair!\n");
+            BTRCORELOG_ERROR ("Device not found, cannot pair!\n");
             return -1;
         }
 
