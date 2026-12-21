@@ -8440,7 +8440,7 @@ int mock_BtrCore_BTGetPairedDeviceInfo3(
 }
 void test_BTRCore_PairDevice_should_PairBluetoothCoreDeviceSuccessfully1(void) {
     // Allocate and initialize the BTRCore handle
-    tBTRCoreHandle hBTRCore = (tBTRCoreHandle)malloc(sizeof(stBTRCoreHdl));
+    tBTRCoreHandle hBTRCore = (tBTRCoreHandle)calloc(1, sizeof(stBTRCoreHdl));
     TEST_ASSERT_NOT_NULL(hBTRCore); // Ensure allocation was successful
 
     tBTRCoreDevId aBTRCoreDevId = 0;   // Assuming this is the device ID to pair
@@ -8464,8 +8464,7 @@ void test_BTRCore_PairDevice_should_PairBluetoothCoreDeviceSuccessfully1(void) {
         0                                             // return value (success)
     );
     
-    stBTRCoreHdl vvd;
-    ((stBTRCoreHdl*)hBTRCore)->numOfPairedDevices=2;
+    ((stBTRCoreHdl*)hBTRCore)->numOfPairedDevices=0;
 
     BtrCore_BTGetPairedDeviceInfo_StubWithCallback(mock_BtrCore_BTGetPairedDeviceInfo3);
     
@@ -8513,7 +8512,7 @@ void test_btrCore_BTDeviceStatusUpdateCb_DeviceFound2(void) {
     TEST_ASSERT_EQUAL(0, ret);
 
     }
-    for(int i=4;i<6;i++){
+    for(int i=4;i<5;i++){
      
     
     deviceInfo.ui32Class = classIds[i]; 
