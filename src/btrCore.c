@@ -8044,8 +8044,22 @@ btrCore_BTLeStatusUpdateCb (
     lBTRCoreDevId = btrCore_GenerateUniqueDeviceID(apcBtdevAddr);
     if ((lenBTRCoreRet = btrCore_GetDeviceInfo(lpstlhBTRCore, lBTRCoreDevId, enBTRCoreLE, &lenBTDeviceType,
                                    &lpstScannedDevice, &lpstScannedDevStInfo, &pDevicePath, &pDeviceName)) != enBTRCoreSuccess) {
-        BTRCORELOG_ERROR ("Failed to find Device in ScannedList!\n");
-        return enBTRCoreDeviceNotFound;
+        /* Battery level updates also arrive for paired devices that are no longer in the scanned list */
+        gboolean lbBatteryLevel = (apstBtrLeInfo->pui8Uuid &&
+                                   (enBTRCoreLEGOpReadValue == apstBtrLeInfo->enLeOper) &&
+                                   !strcmp(apstBtrLeInfo->pui8Uuid, "00002a19-0000-1000-8000-00805f9b34fb"));
+
+        lpstScannedDevice    = NULL;
+        lpstScannedDevStInfo = NULL;
+        pDevicePath          = NULL;
+        if (!lbBatteryLevel ||
+            (btrCore_GetDeviceInfoKnown(lpstlhBTRCore, lBTRCoreDevId, enBTRCoreLE, &lenBTDeviceType,
+                                        &lpstScannedDevice, &lpstScannedDevStInfo, &pDevicePath) != enBTRCoreSuccess) ||
+            !lpstScannedDevice || !lpstScannedDevStInfo) {
+            BTRCORELOG_ERROR ("Failed to find Device in ScannedList!\n");
+            return enBTRCoreDeviceNotFound;
+        }
+        pDeviceName = lpstScannedDevice->pcDeviceName;
     }
 
 
