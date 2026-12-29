@@ -8053,8 +8053,8 @@ btrCore_BTLeStatusUpdateCb (
         lpstScannedDevStInfo = NULL;
         pDevicePath          = NULL;
         if (!lbBatteryLevel ||
-            (btrCore_GetDeviceInfoKnown(lpstlhBTRCore, lBTRCoreDevId, enBTRCoreLE, &lenBTDeviceType,
-                                        &lpstScannedDevice, &lpstScannedDevStInfo, &pDevicePath) != enBTRCoreSuccess) ||
+            ((lenBTRCoreRet = btrCore_GetDeviceInfoKnown(lpstlhBTRCore, lBTRCoreDevId, enBTRCoreLE, &lenBTDeviceType,
+                                        &lpstScannedDevice, &lpstScannedDevStInfo, &pDevicePath)) != enBTRCoreSuccess) ||
             !lpstScannedDevice || !lpstScannedDevStInfo) {
             BTRCORELOG_ERROR ("Failed to find Device in ScannedList!\n");
             return enBTRCoreDeviceNotFound;
