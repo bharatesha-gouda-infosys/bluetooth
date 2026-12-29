@@ -7054,6 +7054,49 @@ void test_btrCore_BTLeStatusUpdateCb_InvalidArg(void){
     ret = btrCore_BTLeStatusUpdateCb(0, NULL, NULL);
     TEST_ASSERT_EQUAL(7, ret);
 }
+
+static int gLeStatusCbCount = 0;
+
+static enBTRCoreRet test_LeBatteryStatusCb(stBTRCoreDevStatusCBInfo* apstDevStatusCbInfo, void* apvUserData) {
+    (void)apstDevStatusCbInfo;
+    (void)apvUserData;
+    gLeStatusCbCount++;
+    return enBTRCoreSuccess;
+}
+
+void test_btrCore_BTLeStatusUpdateCb_BatteryLevelPairedDeviceNotScanned(void) {
+    stBTRCoreHdl* btrCoreHdl = (stBTRCoreHdl*)calloc(1, sizeof(stBTRCoreHdl));
+    stBTRCoreLeGattInfo leGattInfo;
+    char uuid[] = "00002a19-0000-1000-8000-00805f9b34fb";
+    char value[BTRCORE_MAX_DEV_OP_DATA_LEN] = "64";
+    char* btDevAddr = "00:11:22:33:44:55";
+    enBTRCoreRet ret;
+
+    TEST_ASSERT_NOT_NULL(btrCoreHdl);
+    memset(&leGattInfo, 0, sizeof(stBTRCoreLeGattInfo));
+    gLeStatusCbCount = 0;
+
+    /* The device is paired, but it is not in the scanned devices list */
+    btrCoreHdl->numOfScannedDevices = 0;
+    btrCoreHdl->numOfPairedDevices  = 1;
+    btrCoreHdl->stKnownDevicesArr[0].tDeviceId = 73588229205;
+    btrCoreHdl->stKnownDevicesArr[0].enDeviceType = enBTRCore_DC_XBB;
+    strcpy(btrCoreHdl->stKnownDevicesArr[0].pcDevicePath, "/org/bluez/hci0/dev_00_11_22_33_44_55");
+    strcpy(btrCoreHdl->stKnownDevicesArr[0].pcDeviceName, "Test Device");
+    btrCoreHdl->stKnownDevStInfoArr[0].eDeviceCurrState = enBTRCoreDevStOpReady;
+    btrCoreHdl->fpcBBTRCoreStatus = test_LeBatteryStatusCb;
+
+    leGattInfo.enLeOper  = enBTRCoreLEGOpReadValue;
+    leGattInfo.enLeProp  = enBTRCoreLEGPropValue;
+    leGattInfo.pui8Uuid  = uuid;
+    leGattInfo.pui8Value = value;
+
+    ret = btrCore_BTLeStatusUpdateCb(&leGattInfo, btDevAddr, btrCoreHdl);
+
+    TEST_ASSERT_EQUAL(enBTRCoreSuccess, ret);
+    TEST_ASSERT_EQUAL_INT(1, gLeStatusCbCount);
+    free(btrCoreHdl);
+}
 void test_btrCore_BTAdapterStatusUpdateCb_InvalidArguments(void) {
     int ret;
 
